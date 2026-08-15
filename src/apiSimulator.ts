@@ -16,3 +16,21 @@ export function fetchProductCatalog(): Promise<
         }, 1000);
     });
 }
+export function fetchProductReviews(productId: number): Promise<string[]> {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (Math.random() < 0.8) {
+                resolve([
+                    "Great product!",
+                    "Worth the money."
+                ]);
+            } else {
+                reject(
+                    new NetworkError(
+                        `Failed to fetch reviews for product ID ${productId}`
+                    )
+                );
+            }
+        }, 1500);
+    });
+}
