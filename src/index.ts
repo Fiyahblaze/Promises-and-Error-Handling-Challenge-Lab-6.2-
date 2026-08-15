@@ -40,4 +40,22 @@ fetchProductCatalog()
         return fetchSalesReport();
 
     })
-    
+    .then((report) => {
+
+        console.log("Sales Report:");
+
+        console.log(report);
+
+    })
+
+    .catch((error) => {
+
+        console.log(error.message);
+
+    })
+
+    .finally(() => {
+
+        console.log("All API calls have been attempted.");
+
+    });
