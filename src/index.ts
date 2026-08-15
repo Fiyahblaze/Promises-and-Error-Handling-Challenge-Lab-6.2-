@@ -23,4 +23,21 @@ fetchProductCatalog()
                     console.log(reviews);
 
                 })
-                
+                .catch((error) => {
+
+                    console.log(error.message);
+
+                });
+
+        });
+
+        return Promise.all(reviewPromises);
+
+    })
+
+    .then(() => {
+
+        return fetchSalesReport();
+
+    })
+    
