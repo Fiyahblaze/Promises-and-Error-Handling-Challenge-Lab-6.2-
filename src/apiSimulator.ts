@@ -1,4 +1,4 @@
-import { NetworkError } from "./errors";
+import { NetworkError, DataError } from "./errors";
 
 export function fetchProductCatalog(): Promise<
     { id: number; name: string; price: number }[]
@@ -6,16 +6,24 @@ export function fetchProductCatalog(): Promise<
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (Math.random() < 0.8) {
-                resolve([
+                const products = [
                     { id: 1, name: "Laptop", price: 1200 },
                     { id: 2, name: "Headphones", price: 200 }
-                ]);
+                ];
+
+                if (!products[0].name || !products[0].price) {
+                    reject(new DataError("Product data is missing"));
+                    return;
+                }
+
+                resolve(products);
             } else {
                 reject(new NetworkError("Failed to fetch product catalog"));
             }
         }, 1000);
     });
 }
+
 export function fetchProductReviews(productId: number): Promise<string[]> {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -34,6 +42,7 @@ export function fetchProductReviews(productId: number): Promise<string[]> {
         }, 1500);
     });
 }
+
 export function fetchSalesReport(): Promise<{
     totalSales: number;
     unitsSold: number;
