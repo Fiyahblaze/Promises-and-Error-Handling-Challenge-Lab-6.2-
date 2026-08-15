@@ -1,4 +1,4 @@
-# Lab 2: Promises and Error Handling Challenge
+# Lab.2: Promises and Error Handling Challenge
 
 ## Overview
 
